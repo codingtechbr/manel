@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MANEL IPTV — Canais, Filmes e Séries via Internet</title>
+  <meta name="description" content="Assista canais, filmes e séries via internet com estabilidade. Planos mensais, trimestrais e anual. Teste grátis de 24h. Suporte por WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020;          /* azul bem escuro */
+      --bg-2:#101737;        /* azul escuro com roxo */
+      --primary:#6d28d9;     /* roxo */
+      --primary-2:#9333ea;   /* roxo mais vivo */
+      --accent:#22d3ee;      /* ciano de destaque */
+      --text:#e5e7eb;        /* cinza 200 */
+      --muted:#9ca3af;       /* cinza 400 */
+      --card:#11162d;
+      --border:rgba(255,255,255,.08);
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Inter',system-ui,Segoe UI,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg-2));color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Container */
+    .container{max-width:1160px;margin:0 auto;padding:0 20px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,rgba(10,12,22,.8),rgba(10,12,22,.5));backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800}
+    .brand-badge{width:40px;height:40px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--primary-2));box-shadow:0 10px 20px rgba(147,51,234,.35)}
+    .nav a{font-weight:600;opacity:.9}
+    .nav-links{display:flex;gap:22px}
+    .cta{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--border);border-radius:12px}
+    .cta.primary{background:linear-gradient(135deg,var(--primary),var(--primary-2));border:none;box-shadow:0 12px 30px rgba(147,51,234,.32)}
+    .menu-btn{display:none;background:transparent;border:none;color:var(--text)}
+
+    /* Hero */
+    .hero{padding:72px 0 36px;border-bottom:1px solid var(--border)}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+    h1{font-size: clamp(32px, 3.6vw, 56px);line-height:1.05;margin:0 0 16px}
+    .sub{font-size: clamp(16px,1.6vw,20px);color:var(--muted);max-width:680px}
+    .badges{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 28px}
+    .badge{display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:8px 12px;border:1px solid var(--border);border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01))}
+    .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-card{background:radial-gradient(1200px 400px at 20% -20%, rgba(34,211,238,.08), transparent), var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+
+    /* Features */
+    section{padding:56px 0}
+    .section-title{font-size: clamp(22px, 2.4vw, 34px);text-align:center;margin:0 0 12px}
+    .section-sub{color:var(--muted);text-align:center;margin-bottom:28px}
+    .features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .feature{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+    .feature h3{margin:10px 0 6px;font-size:18px}
+    .icon{width:22px;height:22px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-2))}
+
+    /* Steps */
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .step{border:1px solid var(--border);border-radius:16px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.005))}
+    .step .num{font-weight:800;color:var(--accent)}
+
+    /* Plans */
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{position:relative;padding:22px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));box-shadow:var(--shadow)}
+    .card.pop{outline:2px solid var(--primary-2);background:radial-gradient(800px 200px at 80% -10%, rgba(147,51,234,.15), transparent), linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+    .ribbon{position:absolute;top:16px;right:16px;background:linear-gradient(135deg,var(--primary),var(--primary-2));padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px}
+    .price{font-size:36px;font-weight:800;margin:12px 0 6px}
+    .period{color:var(--muted)}
+    .benefits{list-style:none;margin:16px 0;padding:0;display:grid;gap:8px}
+    .benefits li{display:flex;gap:10px;align-items:flex-start}
+    .check{flex:0 0 18px;height:18px;border-radius:5px;background:linear-gradient(135deg,#10b981,#34d399);margin-top:2px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;border-radius:12px;font-weight:700;transition:transform .05s ease;cursor:pointer}
+    .btn:active{transform:translateY(1px)}
+    .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-2));border:none}
+    .btn-ghost{border:1px solid var(--border)}
+
+    /* Quem somos & FAQ */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .who,.faq{border:1px solid var(--border);border-radius:18px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01))}
+    details{border:1px solid var(--border);border-radius:12px;padding:14px;background:rgba(255,255,255,.02)}
+    details+details{margin-top:10px}
+    summary{cursor:pointer;font-weight:700}
+
+    /* Footer */
+    footer{border-top:1px solid var(--border);padding:30px 0;color:var(--muted);font-size:14px}
+
+    /* Floating WhatsApp */
+    .whatsapp{position:fixed;right:16px;bottom:16px;z-index:60}
+    .whatsapp a{display:grid;place-items:center;width:56px;height:56px;border-radius:999px;background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 10px 25px rgba(37,211,102,.4)}
+
+    /* Mobile */
+    @media(max-width:980px){
+      .hero-grid{grid-template-columns:1fr}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .steps{grid-template-columns:repeat(2,1fr)}
+      .plans{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .menu-btn{display:block}
+      .nav-links{display:none}
+      .nav.open .nav-links{display:flex;flex-direction:column;gap:14px;padding:14px 0}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header>
+    <div class="container nav" id="nav">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">
+          <!-- TV icon -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 4l5 5 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/><rect x="3" y="8" width="18" height="11" rx="3" stroke="white" stroke-width="2"/><path d="M12 19v2" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span>MANEL IPTV</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#planos">Planos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#quem-somos">Quem somos</a>
+        <a href="#faq">FAQ</a>
+        <a class="cta" href="https://api.whatsapp.com/send?phone=5575992337339&text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20os%20planos%20de%20IPTV.">Suporte</a>
+        <a class="cta primary" href="#planos">Assinar agora</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">
+        <!-- Burger icon -->
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>IPTV estável e com <span style="background:linear-gradient(135deg,var(--accent),#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent">conteúdo completo</span> para sua família</h1>
+        <p class="sub">Canais abertos e fechados, esportes, filmes e séries. Acesse em Smart TV, TV Box, celular ou computador. Teste 24h grátis e suporte por WhatsApp.</p>
+        <div class="badges">
+          <span class="badge">⚡ Estabilidade</span>
+          <span class="badge">📺 +15.000 canais e VOD</span>
+          <span class="badge">🛡️ Suporte 24/7</span>
+          <span class="badge">🧪 Teste grátis</span>
+        </div>
+        <div class="hero-cta">
+          <a class="cta primary" href="#planos">Ver planos</a>
+          <a class="cta" href="#como-funciona">Como funciona</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1200&auto=format&fit=crop" alt="Pessoa assistindo TV com interface de streaming" style="border-radius:16px;border:1px solid var(--border)">
+        <div style="display:flex;gap:10px;margin-top:12px;align-items:center;justify-content:space-between">
+          <div style="display:flex;gap:10px;align-items:center">
+            <span class="icon" aria-hidden="true"></span>
+            <strong>Sem travar</strong>
+          </div>
+          <span style="color:var(--muted)">Qualidade SD/HD/Full HD/4K*</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Por que escolher a <span style="color:var(--accent)">MANEL IPTV</span>?</h2>
+      <p class="section-sub">Tecnologia e atendimento pensados para você aproveitar sem complicação.</p>
+      <div class="features">
+        <div class="feature"><div class="icon"></div><h3>Estabilidade</h3><p>Servidores otimizados para reduzir travamentos e quedas.</p></div>
+        <div class="feature"><div class="icon"></div><h3>Conteúdo completo</h3><p>Canais abertos e fechados, além de filmes e séries via VOD.</p></div>
+        <div class="feature"><div class="icon"></div><h3>Suporte 24/7</h3><p>Atendimento por WhatsApp com especialistas.</p></div>
+        <div class="feature"><div class="icon"></div><h3>Multiplataforma</h3><p>Assista em Smart TV, TV Box, celular, tablet ou computador.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section id="como-funciona">
+    <div class="container">
+      <h2 class="section-title">Como funciona</h2>
+      <p class="section-sub">Você assina e começa a assistir em poucos passos.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1.</div><h3>Escolha um plano</h3><p>Selecione o plano que melhor atende sua necessidade.</p></div>
+        <div class="step"><div class="num">2.</div><h3>Pagamento rápido</h3><p>Pix, cartão, boleto ou carteiras digitais.</p></div>
+        <div class="step"><div class="num">3.</div><h3>Receba os dados</h3><p>Enviaremos acesso e instruções por WhatsApp/e‑mail.</p></div>
+        <div class="step"><div class="num">4.</div><h3>Aproveite</h3><p>Assista em seus dispositivos favoritos na hora.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planos -->
+  <section id="planos">
+    <div class="container">
+      <h2 class="section-title">Planos e preços</h2>
+      <p class="section-sub">Sem fidelidade. Cancele quando quiser. Teste 24h grátis.</p>
+      <div class="plans">
+        <!-- Mensal -->
+        <article class="card" data-plan="Mensal" data-price="R$ 24,90">
+          <h3>Mensal</h3>
+          <div class="price">R$ 24,90 <span class="period">/ mês</span></div>
+          <ul class="benefits">
+            <li><span class="check"></span>1 tela simultânea</li>
+            <li><span class="check"></span>+15.000 canais e VOD</li>
+            <li><span class="check"></span>Qualidade SD/HD/Full HD</li>
+            <li><span class="check"></span>Suporte por WhatsApp</li>
+            <li><span class="check"></span>Teste 24h grátis</li>
+          </ul>
+          <button class="btn btn-primary buy">Assinar</button>
+          <button class="btn btn-ghost try">Pedir teste 24h</button>
+        </article>
+        <!-- Trimestral -->
+        <article class="card pop" data-plan="Trimestral" data-price="R$ 64,90">
+          <div class="ribbon">Mais vendido</div>
+          <h3>Trimestral</h3>
+          <div class="price">R$ 64,90 <span class="period">/ 3 meses</span></div>
+          <ul class="benefits">
+            <li><span class="check"></span>1–2 telas simultâneas</li>
+            <li><span class="check"></span>+15.000 canais e VOD</li>
+            <li><span class="check"></span>SD/HD/Full HD/4K*</li>
+            <li><span class="check"></span>Suporte prioritário</li>
+            <li><span class="check"></span>Brinde: lista kids</li>
+          </ul>
+          <button class="btn btn-primary buy">Assinar</button>
+          <button class="btn btn-ghost try">Pedir teste 24h</button>
+        </article>
+        <!-- Anual -->
+        <article class="card" data-plan="Anual" data-price="R$ 199,90">
+          <h3>Anual</h3>
+          <div class="price">R$ 199,90 <span class="period">/ ano</span></div>
+          <ul class="benefits">
+            <li><span class="check"></span>Até 3 telas simultâneas</li>
+            <li><span class="check"></span>+20.000 canais e VOD</li>
+            <li><span class="check"></span>Full HD/4K* quando disponível</li>
+            <li><span class="check"></span>Suporte VIP</li>
+            <li><span class="check"></span>Atualizações incluídas</li>
+          </ul>
+          <button class="btn btn-primary buy">Assinar</button>
+          <button class="btn btn-ghost try">Pedir teste 24h</button>
+        </article>
+      </div>
+      <p style="color:var(--muted);margin-top:10px;font-size:14px">*A qualidade 4K depende do conteúdo e do dispositivo.</p>
+    </div>
+  </section>
+
+  <!-- Quem somos + FAQ -->
+  <section class="container grid-2" id="quem-somos">
+    <div class="who">
+      <h2 style="margin-top:0">Quem somos</h2>
+      <p>Somos a <strong>MANEL IPTV</strong>, uma equipe apaixonada por tecnologia que entrega uma experiência de TV via internet com foco em qualidade e atendimento. Trabalhamos com infraestrutura robusta e suporte próximo ao cliente.</p>
+      <ul style="list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;color:var(--muted)">
+        <li>• Atendimento humanizado por WhatsApp</li>
+        <li>• Orientação de instalação nos principais apps (Smart TV, TV Box, celular)</li>
+        <li>• Migração fácil de outro provedor</li>
+        <li>• Sem fidelidade: você fica se gostar</li>
+      </ul>
+      <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5575992337339&text=Ol%C3%A1!%20Quero%20come%C3%A7ar%20meu%20teste%2024h%20de%20IPTV.">Falar no WhatsApp</a>
+    </div>
+    <div class="faq" id="faq">
+      <h2 style="margin-top:0">Perguntas frequentes</h2>
+      <details>
+        <summary>O que é IPTV?</summary>
+        <p>É a transmissão de conteúdo de TV e sob demanda via internet. Você usa um aplicativo compatível no seu dispositivo e assiste com sua conexão.</p>
+      </details>
+      <details>
+        <summary>Como peço o teste grátis?</summary>
+        <p>Clique em "Pedir teste 24h" em qualquer plano ou fale no WhatsApp. Enviaremos acesso e instruções rapidamente.</p>
+      </details>
+      <details>
+        <summary>Quais meios de pagamento?</summary>
+        <p>Pix, cartão de crédito, boleto e carteiras digitais.</p>
+      </details>
+      <details>
+        <summary>É legal usar IPTV?</summary>
+        <p>Nossa oferta é focada em conteúdos com direitos de distribuição. Não hospedamos nem incentivamos pirataria. O uso é de responsabilidade do assinante conforme a legislação local.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+      <div>© <span id="year"></span> MANEL IPTV. Todos os direitos reservados.</div>
+      <div>
+        <a href="#planos">Planos</a> · 
+        <a href="#quem-somos">Quem somos</a> · 
+        <a href="#faq">FAQ</a> · 
+        <a href="#" id="politica">Política de uso</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante WhatsApp -->
+  <div class="whatsapp">
+    <a aria-label="Abrir conversa no WhatsApp" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone=5575992337339&text=Ol%C3%A1!%20Vim%20do%20site%20e%20quero%20assinar%20IPTV.">
+      <!-- ícone WhatsApp -->
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2a10 10 0 00-8.94 14.56L2 22l5.62-1.52A10 10 0 1012 2zM7.6 18.1l-.35.1.1-.35.34-1.29-.08-.13A7.93 7.93 0 014 12a8 8 0 118 8 7.93 7.93 0 01-4.33-1.26l-.13-.08-1.29.35z"/><path d="M17.47 14.2c-.3.85-1.5 1.6-2.07 1.63s-.58.52-3.6-1.19-3.53-3.07-3.77-3.45-.9-1.37-.86-2.32.49-1.64.66-1.86.36-.45.62-.45.31 0 .44.01c.14.01.34-.06.53.4.3.74 1 1.79 1.09 1.92.09.13.15.29.03.47s-.18.29-.35.48-.37.39-.53.52c-.18.15-.37.31-.16.61s.96 1.57 2.06 2.54c1.42 1.26 2.61 1.64 2.98 1.83.31.16.49.14.67-.08s.77-.88.97-1.18.41-.25.68-.15.88.41 1.03.49.25.14.29.22c.05.08.05.82-.25 1.67z"/></svg>
+    </a>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Ano dinâmico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Menu mobile
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('nav');
+    menuBtn && menuBtn.addEventListener('click', ()=> nav.classList.toggle('open'));
+
+    // Ações dos botões de plano
+    function openWhats(msg){
+      const url = 'https://api.whatsapp.com/send?phone=5575992337339&text=' + encodeURIComponent(msg);
+      window.open(url,'_blank');
+    }
+    document.querySelectorAll('.card').forEach(card=>{
+      const plan = card.getAttribute('data-plan');
+      const price = card.getAttribute('data-price');
+      card.querySelector('.buy').addEventListener('click',()=>{
+        openWhats(`Olá! Quero assinar o plano ${plan} (${price}). Pode me ajudar?`)
+      });
+      card.querySelector('.try').addEventListener('click',()=>{
+        openWhats(`Olá! Quero solicitar um teste de 24h do plano ${plan}.`)
+      });
+    });
+
+    // Política de uso (modal simples)
+    document.getElementById('politica').addEventListener('click', (e)=>{
+      e.preventDefault();
+      alert('Aviso legal: nossa oferta é destinada a conteúdos com direitos de distribuição. O assinante é responsável pelo uso conforme a legislação local.');
+    });
+
+    // Scroll suave nos links internos no iOS antigo
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if(href && href.length>1){
+          const el = document.querySelector(href);
+          if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+        }
+      })
+    })
+
+    // SEO básico com JSON-LD
+    const ld = {
+      '@context':'https://schema.org',
+      '@type':'Organization',
+      name:'MANEL IPTV',
+      url:window.location.origin,
+      sameAs:['https://wa.me/5575992337339'],
+      contactPoint: [{ '@type':'ContactPoint', telephone:'+55-75-99233-7339', contactType:'customer service' }]
+    };
+    const s = document.createElement('script'); s.type='application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
+  </script>
+</body>
+</html>
